@@ -1,6 +1,10 @@
 AllCops:
-  TargetRubyVersion: 3.4
+  TargetRubyVersion: 3.0 # matches the floor in preflight.sh
   NewCops: enable
+
+# The repo is LF everywhere; the default expects CRLF on Windows.
+Layout/EndOfLine:
+  EnforcedStyle: lf
 
 Style/Documentation:
   Enabled: false

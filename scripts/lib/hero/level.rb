@@ -5,6 +5,7 @@ require 'json'
 module Hero
   class Level
     include Checks
+    include Cleanup
 
     class << self
       attr_reader :_number, :_name, :_feature, :_artifact, :_verify_block, :_clean_block,
