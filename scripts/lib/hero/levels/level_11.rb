@@ -77,7 +77,7 @@ module Hero
       end
 
       expanded = path.gsub(/\$\{(\w+)\}/) { ENV.fetch(::Regexp.last_match(1)) }
-      return expanded if expanded.start_with?('/')
+      return expanded if File.absolute_path?(expanded)
 
       # Relative paths resolve against the working directory Claude Code was
       # launched from, which the quest tells the player to make the project root.
