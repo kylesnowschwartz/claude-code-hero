@@ -125,7 +125,7 @@ module Hero
         /^echo "hero: REPLACE_ME.*$/,
         'echo "hero: Magic Missile fired at $TARGET" >>/tmp/hero-hook-log.txt'
       )
-      File.write(hook_path, content)
+      File.binwrite(hook_path, content)
     end
 
     def self.solve_7_skills

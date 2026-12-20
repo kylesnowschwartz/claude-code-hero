@@ -10,7 +10,7 @@ module Hero
     # from wherever the player happens to be.
     def expand(path)
       return path.sub('~', Dir.home) if path.start_with?('~')
-      return path if path.start_with?('/')
+      return path if File.absolute_path?(path)
 
       File.join(Hero::PROJECT_ROOT, path)
     end
@@ -174,7 +174,7 @@ module Hero
 
       # Replace lines between markers (exclusive of markers themselves)
       lines[(start_idx + 1)...end_idx] = ["#{replacement}\n"]
-      File.write(full, lines.join) unless dry_run?
+      File.binwrite(full, lines.join) unless dry_run?
       record_action("reset region in #{path}")
     end
 
